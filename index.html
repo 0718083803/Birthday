@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-state="loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060815" />
+  <meta name="description" content="A small universe, made for Kim." />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>For Kim · Starlight</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2c2 16 14 28 30 30-16 2-28 14-30 30-2-16-14-28-30-30C18 30 30 18 32 2Z' fill='%23e9c98f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/state.js"></script>
+</head>
+<body>
+
+  <noscript>
+    <div class="noscript">This little universe needs JavaScript to open. Please enable it and refresh.</div>
+  </noscript>
+
+  <!-- ============================================================
+       STATE A · THE COUNTDOWN
+       The only thing visible before midnight. No birthday content
+       exists in the document until the gate opens.
+       ============================================================ -->
+  <section class="gate" id="gate" aria-label="Countdown to midnight">
+    <canvas class="gate__canvas" id="starfield" aria-hidden="true"></canvas>
+    <div class="gate__aura" aria-hidden="true"></div>
+    <div class="gate__grain" aria-hidden="true"></div>
+
+    <header class="gate__brand" aria-hidden="true">
+      <span class="gate__brand-star">✦</span>
+      <span class="gate__brand-word">A little universe</span>
+    </header>
+
+    <div class="gate__inner">
+      <div class="orb-wrap" aria-hidden="true">
+        <span class="orb-ring orb-ring--a"></span>
+        <span class="orb-ring orb-ring--b"></span>
+        <span class="orb"></span>
+      </div>
+
+      <p class="gate__eyebrow">For Kim · Starlight</p>
+      <h1 class="gate__title">
+        <span>Something has been made<br />for you.</span>
+        <em>It opens at midnight.</em>
+      </h1>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until midnight in Harare">
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-days">00</span>
+          <span class="countdown__label">Days</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-hours">00</span>
+          <span class="countdown__label">Hours</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-minutes">00</span>
+          <span class="countdown__label">Minutes</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-seconds">00</span>
+          <span class="countdown__label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="gate__zone">00:00 · 11 December · Harare (CAT)</p>
+      <p class="gate__time" id="gate-time" role="status" hidden>It's time.</p>
+    </div>
+
+    <footer class="gate__foot">
+      <span>Made quietly, by someone who owes you a midnight.</span>
+    </footer>
+
+    <div class="gate__flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================================================
+       STATE B · THE UNIVERSE
+       Inert template. Nothing here is rendered, announced, or
+       loaded (including photos) until the gate opens.
+       ============================================================ -->
+  <template id="universe-template">
+    <div class="experience" id="experience">
+      <div class="experience__stars" aria-hidden="true"></div>
+      <a class="skip-link" href="#memories">Skip to the memories</a>
+
+      <header class="site-nav" id="site-nav">
+        <a class="site-nav__brand" href="#top" aria-label="Back to the top">
+          <span class="site-nav__monogram" aria-hidden="true">✦</span>
+          <span>Kim</span>
+          <span class="site-nav__alias">· Starlight</span>
+        </a>
+        <nav class="site-nav__links" aria-label="Sections">
+          <a href="#memories">Memories</a>
+          <a href="#constellation">Stars</a>
+          <a href="#letter">Note</a>
+          <a href="#ahead">Ahead</a>
+        </nav>
+        <span class="site-nav__progress" id="nav-progress" aria-hidden="true"></span>
+      </header>
+
+      <main id="top">
+        <!-- 11 December · the reveal -->
+        <section class="hero" aria-label="Happy birthday, Kim">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__inner">
+            <p class="hero__eyebrow"><span>11 · 12 · 2026</span><i aria-hidden="true">✦</i><span>Harare</span></p>
+            <h1 class="hero__title">
+              <span class="hero__pre">Happy Birthday,</span>
+              <em>Kim.</em>
+            </h1>
+            <p class="hero__sub">To my Starlight — today, the universe celebrates you.</p>
+            <div class="hero__rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          </div>
+          <p class="hero__scroll" aria-hidden="true"><span class="hero__scroll-line"></span>Scroll slowly · it's all yours</p>
+        </section>
+
+        <!-- 01 · introduction -->
+        <section class="section intro" id="intro" aria-labelledby="intro-title">
+          <div class="shell intro__grid">
+            <div class="intro__lead reveal">
+              <p class="kicker">01 · The introduction</p>
+              <h2 class="display" id="intro-title">A small universe,<br /><em>built for one person.</em></h2>
+            </div>
+            <div class="intro__body reveal">
+              <p>Not a card. Not a message that disappears in the chat by tomorrow. Just a corner of the internet I made around you — the photos, the jokes, and the things that are easier to write down than to say out loud.</p>
+              <p>You don't have to do anything here except take your time. Scroll slowly. It's yours for as long as you want it.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · memories -->
+        <section class="section memories" id="memories" aria-labelledby="memories-title">
+          <div class="shell">
+            <header class="section-head reveal">
+              <p class="kicker">02 · Our memories</p>
+              <h2 class="display" id="memories-title">A few frames,<br /><em>worth keeping.</em></h2>
+              <p class="lede">Some are us, some are the chaos in between. All of them are the kind of photos I'm glad exist.</p>
+            </header>
+
+            <div class="gallery" id="gallery">
+              <figure class="shot shot--1 reveal">
+                <button class="shot__btn" type="button" data-index="0" aria-label="Open photo: caught mid-conversation">
+                  <img data-src="images/WhatsApp%20Image%202026-12-10%20at%208.40.05%20AM.jpeg"
+                       alt="Kim in a pink hoodie and cap mid-conversation with Brandon, who is wearing a black shirt and flat cap, outside a brick building."
+                       width="1016" height="762" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span class="shot__no" aria-hidden="true">i</span><span class="shot__cap">Caught mid-conversation. Standard.</span></figcaption>
+              </figure>
+
+              <figure class="shot shot--2 reveal">
+                <button class="shot__btn" type="button" data-index="1" aria-label="Open photo: peace sign, full smile">
+                  <img data-src="images/WhatsApp%20Image%202026-12-10%20at%208.40.06%20AM%20(2).jpeg"
+                       alt="Kim in a bright pink tracksuit and cap, smiling and making a peace sign in front of a brick wall."
+                       width="1080" height="1044" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span class="shot__no" aria-hidden="true">ii</span><span class="shot__cap">Peace sign, full smile. Very you.</span></figcaption>
+              </figure>
+
+              <figure class="shot shot--3 reveal">
+                <button class="shot__btn" type="button" data-index="2" aria-label="Open photo: all dressed up">
+                  <img data-src="images/WhatsApp%20Image%202026-12-10%20at%208.40.06%20AM.jpeg"
+                       alt="Kim in a black dress and Brandon in a navy suit, standing in front of an EduVest event backdrop."
+                       width="1280" height="853" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span class="shot__no" aria-hidden="true">iii</span><span class="shot__cap">All dressed up. Still us.</span></figcaption>
+              </figure>
+
+              <figure class="shot shot--4 reveal">
+                <button class="shot__btn" type="button" data-index="3" aria-label="Open photo: the selfie that made the cut">
+                  <img data-src="images/WhatsApp%20Image%202026-12-10%20at%208.40.06%20AM%20(1).jpeg"
+                       alt="A close-up of Kim in a black dress beside Brandon, who is wearing a navy suit and a blue patterned tie, at a formal event."
+                       width="1280" height="960" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span class="shot__no" aria-hidden="true">iv</span><span class="shot__cap">The one that made the cut.</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · constellation -->
+        <section class="section constellation-section" id="constellation" aria-labelledby="constellation-title">
+          <div class="shell">
+            <header class="section-head section-head--center reveal">
+              <p class="kicker">03 · The Starlight constellation</p>
+              <h2 class="display" id="constellation-title">Pick a star.<br /><em>Let it tell you something.</em></h2>
+              <p class="lede">Six stars, each holding something I wanted to say out loud. Tap one. There's no right order.</p>
+            </header>
+
+            <div class="sky reveal" id="sky">
+              <svg class="sky__lines" viewBox="0 0 800 520" aria-hidden="true" preserveAspectRatio="none">
+                <path class="sky__path" d="M136 146 L312 62 L488 140 L664 265 L504 406 L240 364" />
+                <path class="sky__path sky__path--faint" d="M240 364 L488 140 M312 62 L664 265" />
+                <g class="sky__dust">
+                  <circle cx="70" cy="80" r="1.2" /><circle cx="205" cy="215" r="1" />
+                  <circle cx="350" cy="300" r="1.3" /><circle cx="575" cy="95" r="1" />
+                  <circle cx="720" cy="150" r="1.2" /><circle cx="745" cy="370" r="1" />
+                  <circle cx="410" cy="470" r="1.1" /><circle cx="105" cy="430" r="1" />
+                  <circle cx="600" cy="470" r="1.2" /><circle cx="40" cy="290" r="1" />
+                  <circle cx="760" cy="60" r="1" /><circle cx="330" cy="180" r="1" />
+                </g>
+              </svg>
+
+              <div class="sky__stars">
+                <button class="star" type="button" data-star="kindness" style="--x:17%;--y:28%" aria-pressed="false" aria-label="Star of kindness — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">Kindness</span>
+                </button>
+                <button class="star" type="button" data-star="humour" style="--x:39%;--y:12%" aria-pressed="false" aria-label="Star of humour — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">Humour</span>
+                </button>
+                <button class="star" type="button" data-star="determination" style="--x:61%;--y:27%" aria-pressed="false" aria-label="Star of determination — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">Determination</span>
+                </button>
+                <button class="star" type="button" data-star="friendship" style="--x:83%;--y:51%" aria-pressed="false" aria-label="Star of friendship — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">Friendship</span>
+                </button>
+                <button class="star" type="button" data-star="memories" style="--x:63%;--y:78%" aria-pressed="false" aria-label="Star of memories — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">Memories</span>
+                </button>
+                <button class="star" type="button" data-star="future" style="--x:30%;--y:70%" aria-pressed="false" aria-label="Star of the future — reveal its message">
+                  <span class="star__halo" aria-hidden="true"></span>
+                  <span class="star__dot" aria-hidden="true"></span>
+                  <span class="star__label">The future</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="sky__progress" id="sky-progress">0 of 6 stars visited</p>
+
+            <div class="star-message reveal" id="star-message" aria-live="polite" aria-atomic="true">
+              <p class="star-message__kicker" id="star-message-kicker">Six stars, six messages</p>
+              <p class="star-message__text" id="star-message-text">Every star up there is holding something I wanted to say. Start anywhere.</p>
+              <p class="star-message__more"><a href="#final" id="star-message-link" hidden>The last star is awake — go and see it <span aria-hidden="true">↓</span></a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · Bruce -->
+        <section class="section bruce" id="bruce" aria-labelledby="bruce-title">
+          <div class="shell bruce__grid">
+            <header class="bruce__head reveal">
+              <p class="kicker">04 · Exhibit B</p>
+              <h2 class="display" id="bruce-title">The Bruce<br /><em>Chronicles.</em></h2>
+              <p class="lede">Every friendship has its own mythology. Ours happens to be a small child with an unresolved family tree.</p>
+              <p class="bruce__aside">No real DNA tests were harmed in the making of this section.</p>
+            </header>
+
+            <div class="dossier reveal">
+              <span class="dossier__stamp" aria-hidden="true">Confidential-ish</span>
+              <div class="dossier__top">
+                <span>File no. 00-B</span>
+                <span>Subject: Bruce</span>
+              </div>
+              <h3 class="dossier__title">Official-ish family record</h3>
+              <dl class="record">
+                <div><dt>Status</dt><dd>Thriving. Allegedly.</dd></div>
+                <div><dt>Parents</dt><dd>Disputed. Sore subject.</dd></div>
+                <div><dt>DNA test</dt><dd>Promised, postponed, promised again.</dd></div>
+                <div><dt>Attendance</dt><dd>Invited to nothing. Present for everything.</dd></div>
+                <div><dt>Current mood</dt><dd>Unbothered.</dd></div>
+              </dl>
+              <blockquote class="dossier__quote">
+                <p>“I have no comment on the paternity situation. I'm just here for the cake.”</p>
+                <footer>— Bruce · age: disputed</footer>
+              </blockquote>
+              <p class="dossier__note">Results remain pending since the beginning of time.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · letter -->
+        <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+          <div class="shell">
+            <header class="section-head section-head--center reveal">
+              <p class="kicker">05 · A note, just for you</p>
+              <h2 class="display" id="letter-heading">One letter,<br /><em>no rush.</em></h2>
+              <p class="lede">Some things deserve better than a chat thread. This is one of them.</p>
+            </header>
+
+            <div class="letter-wrap reveal" id="letter-wrap">
+              <button class="envelope" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-paper">
+                <span class="envelope__flap" aria-hidden="true"></span>
+                <span class="envelope__to">To Kim,</span>
+                <span class="envelope__seal" aria-hidden="true">✦</span>
+                <span class="envelope__hint">Tap to open</span>
+              </button>
+
+              <article class="letter-paper" id="letter-paper" tabindex="-1" hidden aria-labelledby="letter-dear">
+                <p class="letter-paper__date">11 December 2026 · Harare</p>
+                <h3 class="letter-paper__dear" id="letter-dear">Dear Kim,</h3>
+                <p class="letter-paper__lead">Happy birthday, Starlight.</p>
+                <p>I wanted to give you something that wouldn't disappear into a chat by tomorrow. So I made you a small universe instead — somewhere for the photos, the jokes, and the things I don't say often enough.</p>
+                <p>One thing I haven't forgotten is you staying awake to wish me a happy birthday at midnight. You didn't have to do that. You did it anyway, and it meant more to me than I probably let on. So this is me returning the favour — making midnight special on your side this time.</p>
+                <p>From our random conversations and Shona-English exchanges to the Bruce family drama that somehow keeps coming back, this friendship has given me plenty of reasons to smile. I'm genuinely glad our paths crossed. I appreciate your kindness, your humour, and the fact that you're simply good to be around. (iwewe.)</p>
+                <p>I hope this new year brings you opportunities that excite you, people who show up for you the way you show up for them, strength for the difficult days, and a ridiculous amount of reasons to laugh.</p>
+                <p>Have an amazing birthday, Kim. You deserve it.</p>
+                <p class="letter-paper__sign">— Brandon</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · the year ahead -->
+        <section class="section ahead" id="ahead" aria-labelledby="ahead-title">
+          <div class="shell ahead__grid">
+            <div class="ahead__head reveal">
+              <p class="kicker">06 · For the year ahead</p>
+              <h2 class="display" id="ahead-title">For your next<br /><em>trip around the sun.</em></h2>
+              <p class="lede">No predictions, no five-year plan. Just a few things I genuinely hope this year hands you.</p>
+            </div>
+            <ol class="wishes reveal">
+              <li class="wish"><span class="wish__no" aria-hidden="true">01</span><span class="wish__text">Happiness that doesn't depend on anyone else's mood.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">02</span><span class="wish__text">Growth that feels like becoming, not proving.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">03</span><span class="wish__text">Opportunities that scare you in the good way.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">04</span><span class="wish__text">Friendships that stay easy to come back to.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">05</span><span class="wish__text">Achievements you're allowed to be loud about.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">06</span><span class="wish__text">Stories worth retelling more than once.</span></li>
+              <li class="wish"><span class="wish__no" aria-hidden="true">07</span><span class="wish__text">Confidence for the leap, and courage for the landing.</span></li>
+            </ol>
+          </div>
+          <p class="ahead__closing reveal">And a year that's kind to you, Starlight. You've earned a good one.</p>
+        </section>
+
+        <!-- 07 · final surprise -->
+        <section class="section final" id="final" aria-labelledby="final-title">
+          <div class="final__burst" id="final-burst" aria-hidden="true"></div>
+          <div class="final__inner">
+            <p class="kicker reveal">07 · The last star</p>
+            <h2 class="display reveal" id="final-title">One star is still<br /><em>waiting to be found.</em></h2>
+            <p class="final__hint" id="final-hint" role="status">Visit all six stars in the constellation, then come back here.</p>
+            <button class="final-star" id="final-star" type="button" aria-disabled="true" aria-describedby="final-hint">
+              <span class="final-star__halo" aria-hidden="true"></span>
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="finalStarFill" cx="42%" cy="36%" r="70%">
+                    <stop offset="0%" stop-color="#fff9ec" />
+                    <stop offset="45%" stop-color="#f2d9a4" />
+                    <stop offset="100%" stop-color="#cba766" />
+                  </radialGradient>
+                </defs>
+                <path d="M50 2c2.4 27 18.6 45.6 48 48-29.4 2.4-45.6 21-48 48-2.4-27-18.6-45.6-48-48C31.4 47.6 47.6 29 50 2Z" fill="url(#finalStarFill)" />
+              </svg>
+              <span class="sr-only">Wake the last star</span>
+            </button>
+            <div class="final-message" id="final-message" tabindex="-1" hidden>
+              <p class="final-message__eyebrow">The last star</p>
+              <p class="final-message__text">The last star isn't a joke or a memory. It's a promise: whatever this next year brings, you won't be facing it alone. I'm rooting for you — always.</p>
+              <p class="final-message__sign">— Brandon</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__star" aria-hidden="true">✦</p>
+        <p class="footer__main">Happy birthday, Starlight.</p>
+        <p class="footer__small">Built quietly by Brandon · 11 December 2026 · No Bruce was harmed.</p>
+      </footer>
+
+      <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <div class="lightbox__bar">
+          <span class="lightbox__count" id="lightbox-count">01 / 04</span>
+          <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">✕</button>
+        </div>
+        <div class="lightbox__stage">
+          <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous photo">←</button>
+          <img id="lightbox-image" alt="" />
+          <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">→</button>
+        </div>
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+      </dialog>
+    </div>
+  </template>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
