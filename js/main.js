@@ -446,7 +446,7 @@
     },
     friendship: {
       kicker: 'The star of friendship',
-      text: 'Somewhere between random conversations, Shona-English chaos and the never-ending Bruce updates, this became one of my favourite friendships.'
+      text: 'You have been the greatest friend anybody can ask for.'
     },
     memories: {
       kicker: 'The star of memories',
